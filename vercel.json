@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "buildCommand": "pnpm build",
+  "outputDirectory": "dist/public",
+  "installCommand": "pnpm install",
+  "rewrites": [
+    { "source": "/api/interview/:path*", "destination": "/api/interview" },
+    { "source": "/api/innerer-rat/:path*", "destination": "/api/innerer-rat" },
+    { "source": "/api/zeitreise-brief/:path*", "destination": "/api/zeitreise-brief" },
+    { "source": "/api/glaubenssatz/:path*", "destination": "/api/glaubenssatz" },
+    { "source": "/api/ego-dissolution/:path*", "destination": "/api/ego-dissolution" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

@@ -1,0 +1,489 @@
+/* ============================================================
+   DESIGN PHILOSOPHY: "Frosted Light / Midnight Pro"
+   iOS 18 / iPadOS + macOS Sequoia Dark Mode
+   ============================================================
+   Light: ultraThinMaterial, #F2F2F7 base, Apple Blue #007AFF
+   Dark:  #1C1C1E base, #2C2C2E cards, #3A3A3C hover
+          Vibrancy sidebar, systemBlue #0A84FF (dark variant)
+   SF Pro via -apple-system, BlinkMacSystemFont
+   Animations: 300ms ease-out, spring-like transitions
+   ============================================================ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* ── LIGHT MODE (iOS 18 "Frosted Light") ─────────────────── */
+:root {
+  /* Apple system colors – Light */
+  --apple-blue: #007AFF;
+  --apple-blue-light: rgba(0, 122, 255, 0.12);
+  --apple-blue-medium: rgba(0, 122, 255, 0.2);
+  --apple-green: #34C759;
+  --apple-pink: #FF2D55;
+  --apple-orange: #FF9500;
+  --apple-purple: #AF52DE;
+  --apple-teal: #5AC8FA;
+  --apple-indigo: #5856D6;
+
+  /* System grays – Light */
+  --gray-1: #8E8E93;
+  --gray-2: #AEAEB2;
+  --gray-3: #C7C7CC;
+  --gray-4: #D1D1D6;
+  --gray-5: #E5E5EA;
+  --gray-6: #F2F2F7;
+
+  /* App background – overridden by BgColorContext JS */
+  --app-bg: #f2f2f8;
+  --app-sidebar-bg: rgba(242, 242, 247, 0.96);
+
+  /* Backgrounds */
+  --bg-primary: #F2F2F7;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #F2F2F7;
+  --bg-grouped: #FFFFFF;
+  --bg-sidebar: rgba(242, 242, 247, 0.85);
+  --bg-card: #FFFFFF;
+  --bg-input: #FFFFFF;
+  --bg-chat-area: #F2F2F7;
+
+  /* Text */
+  --text-primary: #000000;
+  --text-secondary: #3C3C43;
+  --text-tertiary: #8E8E93;
+  --text-quaternary: #C7C7CC;
+
+  /* Separator */
+  --separator: rgba(60, 60, 67, 0.12);
+  --separator-opaque: #C6C6C8;
+
+  /* Hero gradient */
+  --hero-gradient: linear-gradient(135deg, #007AFF 0%, #5856D6 60%, #AF52DE 100%);
+
+  /* Accent color – overridden by ThemeColorContext JS */
+  --accent-color: #007AFF;
+  --accent-color-bg: rgba(0, 122, 255, 0.10);
+  --accent-color-hover: rgba(0, 122, 255, 0.08);
+
+  /* Radius */
+  --radius: 0.75rem;
+
+  /* Shadcn tokens */
+  --background: oklch(0.97 0.003 240);
+  --foreground: oklch(0.08 0.005 240);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.08 0.005 240);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.08 0.005 240);
+  --primary: oklch(0.52 0.22 250);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.96 0.003 240);
+  --secondary-foreground: oklch(0.3 0.01 240);
+  --muted: oklch(0.96 0.003 240);
+  --muted-foreground: oklch(0.55 0.01 240);
+  --accent: oklch(0.94 0.01 250);
+  --accent-foreground: oklch(0.52 0.22 250);
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.91 0.005 240);
+  --input: oklch(0.94 0.003 240);
+  --ring: oklch(0.52 0.22 250);
+  --sidebar: oklch(0.975 0.004 240);
+  --sidebar-foreground: oklch(0.08 0.005 240);
+  --sidebar-primary: oklch(0.52 0.22 250);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.94 0.01 250);
+  --sidebar-accent-foreground: oklch(0.52 0.22 250);
+  --sidebar-border: oklch(0.91 0.005 240);
+  --sidebar-ring: oklch(0.52 0.22 250);
+}
+
+/* ── DARK MODE (macOS Sequoia / iOS Dark "Midnight Pro") ──── */
+.dark {
+  /* Apple system colors – Dark variants */
+  --apple-blue: #0A84FF;
+  --apple-blue-light: rgba(10, 132, 255, 0.18);
+  --apple-blue-medium: rgba(10, 132, 255, 0.28);
+  --apple-green: #30D158;
+  --apple-pink: #FF375F;
+  --apple-orange: #FF9F0A;
+  --apple-purple: #BF5AF2;
+  --apple-teal: #64D2FF;
+  --apple-indigo: #5E5CE6;
+
+  /* System grays – Dark (iOS dark gray scale) */
+  --gray-1: #8E8E93;
+  --gray-2: #636366;
+  --gray-3: #48484A;
+  --gray-4: #3A3A3C;
+  --gray-5: #2C2C2E;
+  --gray-6: #1C1C1E;
+
+  /* App background – dark mode */
+  --app-bg: #000000;
+  --app-sidebar-bg: rgba(28, 28, 30, 0.96);
+
+  /* Backgrounds – Apple dark system layers */
+  --bg-primary: #000000;
+  --bg-secondary: #1C1C1E;
+  --bg-tertiary: #2C2C2E;
+  --bg-grouped: #1C1C1E;
+  --bg-sidebar: rgba(28, 28, 30, 0.9);
+  --bg-card: #1C1C1E;
+  --bg-input: #2C2C2E;
+  --bg-chat-area: #000000;
+
+  /* Text – Apple dark text hierarchy */
+  --text-primary: #FFFFFF;
+  --text-secondary: rgba(235, 235, 245, 0.6);
+  --text-tertiary: rgba(235, 235, 245, 0.3);
+  --text-quaternary: rgba(235, 235, 245, 0.18);
+
+  /* Separator */
+  --separator: rgba(84, 84, 88, 0.65);
+  --separator-opaque: #38383A;
+
+  /* Hero gradient – slightly brighter in dark */
+  --hero-gradient: linear-gradient(135deg, #0A84FF 0%, #5E5CE6 60%, #BF5AF2 100%);
+
+  /* Accent color – overridden by ThemeColorContext JS */
+  --accent-color: #0A84FF;
+  --accent-color-bg: rgba(10, 132, 255, 0.16);
+  --accent-color-hover: rgba(10, 132, 255, 0.12);
+
+  /* Shadcn tokens – dark */
+  --background: oklch(0.08 0.005 240);
+  --foreground: oklch(0.97 0.003 240);
+  --card: oklch(0.13 0.006 240);
+  --card-foreground: oklch(0.97 0.003 240);
+  --popover: oklch(0.16 0.006 240);
+  --popover-foreground: oklch(0.97 0.003 240);
+  --primary: oklch(0.58 0.22 250);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.18 0.006 240);
+  --secondary-foreground: oklch(0.8 0.005 240);
+  --muted: oklch(0.2 0.006 240);
+  --muted-foreground: oklch(0.55 0.01 240);
+  --accent: oklch(0.2 0.01 250);
+  --accent-foreground: oklch(0.58 0.22 250);
+  --destructive: oklch(0.65 0.22 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(1 0 0 / 0.1);
+  --input: oklch(1 0 0 / 0.08);
+  --ring: oklch(0.58 0.22 250);
+  --sidebar: oklch(0.13 0.006 240);
+  --sidebar-foreground: oklch(0.97 0.003 240);
+  --sidebar-primary: oklch(0.58 0.22 250);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.2 0.01 250);
+  --sidebar-accent-foreground: oklch(0.58 0.22 250);
+  --sidebar-border: oklch(1 0 0 / 0.1);
+  --sidebar-ring: oklch(0.58 0.22 250);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+
+  /* Apple-style card – adapts to dark mode */
+  .apple-card {
+    background: var(--bg-card);
+    border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), 0 0 0 0.5px var(--separator);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background-color 0.3s ease,
+                box-shadow 0.3s ease;
+  }
+
+  .dark .apple-card {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4), 0 0 0 0.5px var(--separator);
+  }
+
+  .apple-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1), 0 0 0 0.5px var(--separator);
+    transform: translateY(-2px);
+  }
+
+  .dark .apple-card:hover {
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5), 0 0 0 0.5px var(--separator);
+  }
+
+  /* Sidebar item */
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-primary);
+    transition: background 0.15s ease, color 0.15s ease;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .sidebar-item:hover {
+    background: var(--separator);
+  }
+
+  .sidebar-item.active {
+    background: var(--apple-blue-light);
+    color: var(--apple-blue);
+    font-weight: 500;
+  }
+
+  /* Section header */
+  .section-header {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gray-1);
+    padding: 0 12px;
+    margin-bottom: 4px;
+    margin-top: 20px;
+  }
+
+  /* Frosted glass – adapts light/dark */
+  .frosted {
+    background: var(--bg-sidebar);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    transition: background-color 0.3s ease;
+  }
+
+  /* Apple badge */
+  .apple-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 980px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+}
+
+/* ── SIMPEL THEME (Schwarz/Weiß – Off-White + Schwarz) ──────── */
+.simpel-theme {
+  /* Stoic Farbpalette */
+  --stoic-black: #0a0a0a;
+  --stoic-white: #fff;
+  --stoic-offwhite: #f5f5f3;
+  --stoic-gray-100: #f0f0ee;
+  --stoic-gray-200: #e5e5e3;
+  --stoic-gray-300: #d0d0ce;
+  --stoic-gray-400: #9a9a98;
+  --stoic-gray-500: #6b6b69;
+  --stoic-gray-600: #4a4a48;
+
+  /* Überschreibe Apple-Variablen mit Stoic-Werten */
+  --bg-primary: #f5f5f3;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f0f0ee;
+  --bg-grouped: #ffffff;
+  --bg-sidebar: #ffffff;
+  --bg-card: #ffffff;
+  --bg-input: #f0f0ee;
+  --bg-chat-area: #f5f5f3;
+
+  --text-primary: #0a0a0a;
+  --text-secondary: #4a4a48;
+  --text-tertiary: #6b6b69;
+  --text-quaternary: #9a9a98;
+
+  --separator: rgba(0, 0, 0, 0.08);
+  --separator-opaque: #e5e5e3;
+
+  --gray-1: #6b6b69;
+  --gray-2: #9a9a98;
+  --gray-3: #d0d0ce;
+  --gray-4: #e5e5e3;
+  --gray-5: #f0f0ee;
+  --gray-6: #f5f5f3;
+
+  /* Shadcn tokens – Stoic */
+  --background: oklch(98% .002 90);
+  --foreground: oklch(10% 0 0);
+  --card: oklch(100% 0 0);
+  --card-foreground: oklch(10% 0 0);
+  --popover: oklch(100% 0 0);
+  --popover-foreground: oklch(10% 0 0);
+  --primary: oklch(10% 0 0);
+  --primary-foreground: oklch(100% 0 0);
+  --secondary: oklch(96% .002 90);
+  --secondary-foreground: oklch(30% 0 0);
+  --muted: oklch(95% .002 90);
+  --muted-foreground: oklch(50% 0 0);
+  --border: oklch(90% .002 90);
+  --input: oklch(93% .002 90);
+  --ring: oklch(10% 0 0);
+  --sidebar: oklch(100% 0 0);
+  --sidebar-foreground: oklch(10% 0 0);
+  --sidebar-primary: oklch(10% 0 0);
+  --sidebar-primary-foreground: oklch(100% 0 0);
+  --sidebar-accent: oklch(96% .002 90);
+  --sidebar-accent-foreground: oklch(10% 0 0);
+  --sidebar-border: oklch(92% .002 90);
+  --sidebar-ring: oklch(10% 0 0);
+}
+
+/* Simpel – Icon-Boxen auf Schwarz setzen */
+.simpel-theme .app-icon-box {
+  background: #0a0a0a !important;
+  box-shadow: none !important;
+  color: white !important;
+}
+
+/* Simpel – Karten-Header-Farbbalken (Top-Streifen) auf Schwarz */
+.simpel-theme [style*="height: 3"][style*="background"] {
+  background: rgba(10,10,10,0.12) !important;
+}
+
+/* Simpel active sidebar item – schwarz statt blau */
+.simpel-theme .sidebar-item.active {
+  background: rgba(10, 10, 10, 0.08);
+  color: #0a0a0a;
+  font-weight: 600;
+}
+
+.simpel-theme .sidebar-item:hover {
+  background: rgba(10, 10, 10, 0.05);
+}
+
+/* Simpel apple-card – subtilerer Schatten */
+.simpel-theme .apple-card {
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.06);
+}
+
+.simpel-theme .apple-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.06);
+}
+
+/* ── DUNKELGRAU-THEME – Kartenfarben anpassen ──────────────── */
+.dark.dunkelgrau-theme {
+  --bg-secondary: #3a3a3a;
+  --bg-tertiary: #404040;
+  --bg-grouped: #3a3a3a;
+  --bg-card: #3a3a3a;
+  --bg-input: #404040;
+  --bg-chat-area: #484848;
+  --bg-sidebar: rgba(50, 50, 50, 0.9);
+
+  --gray-4: #505050;
+  --gray-5: #585858;
+  --gray-6: #484848;
+
+  --separator: rgba(255, 255, 255, 0.10);
+  --separator-opaque: #555555;
+
+  /* Shadcn tokens – angepasst für #484848 Hintergrund */
+  --background: oklch(32% 0 0);
+  --card: oklch(27% 0 0);
+  --card-foreground: oklch(0.97 0.003 240);
+  --popover: oklch(29% 0 0);
+  --popover-foreground: oklch(0.97 0.003 240);
+  --secondary: oklch(28% 0 0);
+  --muted: oklch(28% 0 0);
+  --border: oklch(1 0 0 / 0.12);
+  --input: oklch(1 0 0 / 0.10);
+  --sidebar: oklch(27% 0 0);
+  --sidebar-border: oklch(1 0 0 / 0.12);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.25); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(128,128,128,0.4); }
